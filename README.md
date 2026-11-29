@@ -53,6 +53,18 @@ Concevoir, auditer ou raccourcir un onboarding : le cadre inscription → mise e
 
 Source : *I Studied 1,460 Onboarding Flows. Here's What I Found.* — Mobbin.
 
+### `paywall-conversion-design`
+
+Concevoir, auditer ou réécrire un paywall : placement et moment d'apparition, forme du flux, risque perçu, friction (carte exigée ou non), prix et packaging, copie, et les métriques qui comptent vraiment (rétention, LTV).
+
+Source : *We Studied 2,995 Paywalls. Here's What Actually Converts.* — Mobbin, avec Jonathan Parra.
+
+### `anti-ai-slop-design`
+
+Repérer et corriger le « look IA » d'un site — le test du logo, les neuf signatures du slop (eyebrow décoratif, dégradé violet, monospace en décoration, pill badges, emoji en icône, mascotte générique, layout répété…) — puis écrire ses choix une seule fois dans un `DESIGN.md` que l'agent suit sur chaque nouvel écran. Contient un gabarit `DESIGN.md` complet, la procédure d'extraction depuis un site existant, et la refonte avant/après de My News Brief.
+
+Source : *Why All AI-Generated Websites Look the Same (And How to Fix It)* — Chip Dong Lim (Made By Chip).
+
 ## Ajouter un skill
 
 Créer `skills/<nom-en-kebab-case>/SKILL.md` avec un frontmatter `name` et `description`, et mettre le détail long dans `references/`. Le `name` du frontmatter doit être identique au nom du dossier, sinon `npx skills add --skill <nom>` échoue. Committer, puis `npx skills update` côté utilisateur.
