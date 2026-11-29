@@ -1,6 +1,6 @@
 ---
 name: anti-ai-slop-design
-description: Repérer et corriger le « look IA » d'un site ou d'une UI, puis écrire ses choix de design une seule fois dans un DESIGN.md pour que l'agent les respecte sur chaque nouvel écran — d'après le talk de Chip Dong Lim (ex-lead designer Grab) « Why All AI-Generated Websites Look the Same ». À utiliser dès qu'on dit qu'un site « fait IA », « fait générique », « ressemble à tous les autres », qu'on demande un audit visuel, une refonte de marque, de la cohérence entre pages, un design system, un DESIGN.md, ou qu'on colle une capture d'écran ou une URL à améliorer — même sans prononcer le mot « slop ».
+description: Repérer et corriger le « look IA » d'un site ou d'une UI, et écrire ses choix de design une seule fois dans un DESIGN.md pour que l'agent les respecte sur chaque nouvel écran — d'après le talk de Chip Dong Lim (ex-lead designer Grab) « Why All AI-Generated Websites Look the Same ». À utiliser dès qu'on dit qu'un site « fait IA », « fait générique », « ressemble à tous les autres », qu'on demande un audit visuel, une refonte de marque, de la cohérence entre pages, un design system, un DESIGN.md, ou qu'on colle une capture d'écran ou une URL à améliorer — et aussi pour un site neuf ou une marque neuve (« je pars de zéro », « je n'ai pas encore de charte »), où le skill pose la promesse, le repère de marque et le système avant la première page.
 ---
 
 # Sortir un site du look IA
@@ -12,17 +12,20 @@ Deux conséquences qui dirigent tout le travail :
 1. **L'UI *est* la marque.** On reconnaît Netflix, Grab et DBS sans logo, à la disposition et aux composants. Donc juger une page sur sa structure, pas sur son logo.
 2. **Le goût se code.** Un design system écrit une fois (un `DESIGN.md`) transforme des décisions esthétiques en contraintes qu'un agent suit sur chaque nouvel écran. C'est ça qui empêche le slop de revenir à la page suivante.
 
-## Deux modes
+## Trois modes
 
 | Demande | Mode | Livrable |
 |---|---|---|
 | « ça fait IA », audit, avis, capture collée | **Audit** | verdict + liste de ce qui trahit, avec le correctif de chacun |
-| refonte, nouvelle page, design system, cohérence | **Construire** | `DESIGN.md` puis les pages qui le suivent |
+| refonte d'un site existant, cohérence entre pages | **Construire sur l'existant** | `DESIGN.md` extrait du site, puis les pages qui le suivent |
+| site neuf, marque neuve, « je pars de zéro » | **Construire de zéro** | promesse + repère + `DESIGN.md`, puis **une** page |
 | les deux à la fois | **Construire après audit** | audit court, puis `DESIGN.md`, puis la page |
 
-Si l'utilisateur ne fournit ni URL ni capture, demander l'un des deux avant de commencer : un audit de slop sur une description est une devinette.
+Trois situations, trois points d'entrée. La distinction qui compte : **sur un site existant on extrait puis on retire ; sur un site neuf tout est décision, et l'ordre des décisions est le travail.**
 
-## Procédure
+Si l'utilisateur ne fournit ni URL ni capture, demander l'un des deux — sauf s'il n'y a pas encore de site : dans ce cas le chemin est `references/site-neuf.md` et il n'y a rien à auditer.
+
+## Procédure — sur un site existant
 
 ### 1. Lire la page comme un inconnu — le test du logo
 
@@ -72,6 +75,20 @@ Repasser la page produite à l'étape 1 et 2, comme si elle venait d'ailleurs. T
 
 Corriger ce qui échoue avant de montrer, et le dire une ligne dans la livraison.
 
+## Procédure — site neuf
+
+Ici on ne peut rien extraire : ni CSS à lire, ni repère déjà là. Les étapes 1 à 3 ne s'appliquent pas ; les étapes 4 et 5 (écrire le fichier, construire en le référençant) restent, précédées de deux décisions qui n'existent pas sur un site existant. Détail complet : `references/site-neuf.md`.
+
+**1. Trois phrases avant la moindre couleur.** Ce que c'est (le format, pas la catégorie), pour qui et à quel moment, ce que ça remplace. Test : remplacer le nom par celui d'un concurrent — si les phrases tiennent encore, c'est une catégorie, pas une promesse.
+
+**2. Le repère de marque, comme une recherche.** Une image du nom, un geste du métier, un moment d'usage, une unité de valeur — jamais le logo épuisé de la catégorie (onde pour l'audio, étincelle pour l'IA, courbe pour la data, carte pour la finance). Trois tests : lisible à 96 px, dessinable en dix lignes de SVG, vrai pour ce produit seul. Et chaque apparition doit faire un travail — fermer un total, porter une mesure, compter une section. Un motif posé pour décorer se supprime.
+
+**3. Le `DESIGN.md`, puis une page et une seule.** Le premier écran répond à cinq questions dans l'ordre : ce que c'est, pour qui et quand, quoi faire maintenant, est-ce pour moi, et comment sortir sans compte. Les pages suivantes attendent qu'on ait vu quelqu'un s'en servir.
+
+**4. Les trous, assumés.** Pas de client grisé, pas de « +2 000 utilisateurs », pas de nom propre inventé, pas de résultat chiffré. Ce qui manque va dans une section « À remplir » du `DESIGN.md`, avec son futur emplacement — et **ne s'avoue pas sur la page**. Sans preuve, c'est **l'objet montré** qui sert de preuve : un devis rempli, une sortie en cours, avec des valeurs plausibles et une seule mention « exemple ». 
+
+**Fini quand**, pour un site neuf : le test du logo ne s'applique pas (pas encore de marque). À la place — la page tient à côté de deux captures de concurrents en niveaux de gris, et nom masqué, on devine ce que le produit *fait*.
+
 ## Le format de livraison
 
 **Calibrer sur la demande** — c'est ce qui se rate le plus :
@@ -79,6 +96,7 @@ Corriger ce qui échoue avant de montrer, et le dire une ligne dans la livraison
 - « ça fait IA ? », « un avis », capture collée seule → **15 à 25 lignes** : verdict en une phrase, les signatures trouvées avec leur emplacement et leur correctif (3 à 6 max), rien d'autre. Pas de `DESIGN.md`, pas de section « stratégie de marque ».
 - « refais-le », « refonte », « nouvelle page » → `DESIGN.md` + la page, plus un résumé de 5 lignes de ce qui change.
 - « design system » seul → `DESIGN.md`, et proposer la page de démonstration plutôt que de la produire.
+- site neuf, « je pars de zéro » → les trois phrases de promesse, le repère, le `DESIGN.md`, **une** page, et la liste « À remplir » des preuves manquantes. Signaler dans la livraison les décisions qui restent au goût de l'utilisateur (familles de polices, température de la palette).
 
 Pour un audit :
 
@@ -105,9 +123,12 @@ Verdict : <une phrase, avec le test du logo>
 ## Fichiers
 
 - `references/signes-ai-slop.md` — les neuf signatures, le test des 60 secondes, la refonte My News Brief avant/après. À lire à l'étape 2.
+- `references/site-neuf.md` — le chemin sans rien à extraire : la promesse en trois phrases, le repère de marque comme une recherche, les repères déjà pris par catégorie, les cinq questions du premier écran, les preuves manquantes. À lire dès qu'il n'y a pas encore de site.
 - `references/design-md.md` — gabarit `DESIGN.md`, extraction depuis un site, démarrage à partir de zéro, ressources. À lire à l'étape 4.
 - `references/source-video.md` — déroulé minuté du talk, ce que ce skill ajoute, ce qui a été écarté.
 
 ## Fini quand
 
-La page passe le test du logo, aucune des neuf signatures ne subsiste, et chaque valeur de style vient du `DESIGN.md`.
+**Site existant** : la page passe le test du logo, aucune des neuf signatures ne subsiste, et chaque valeur de style vient du `DESIGN.md`.
+
+**Site neuf** : le `DESIGN.md` existe et chaque valeur y est chiffrée ; une page est livrée ; le même écran tient à côté de deux concurrents en niveaux de gris ; et aucune preuve n'est inventée — ce qui manque est listé dans « À remplir ».
